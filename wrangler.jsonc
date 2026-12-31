@@ -10,9 +10,9 @@
     { "pattern": "reckons.solutions", "custom_domain": true },
     { "pattern": "reckons.us", "custom_domain": true },
     { "pattern": "reckons.space", "custom_domain": true },
-    { "pattern": "topick.stream", "custom_domain": true }
-    // Not in this list, because their DNS record existed already:
+    { "pattern": "topick.stream", "custom_domain": true },
+    { "pattern": "reckons.tech", "custom_domain": true }
+    // Not in this list, because its DNS record existed already:
     // www.reckons.ai has the route "www.reckons.ai/*", added by hand on 2026-12-31.
-    // reckons.tech waits until its old record is deleted; then it goes in this list.
   ]
 }

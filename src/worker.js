@@ -14,7 +14,7 @@ import www from '../sites/reckons-www.json'
 import topick from '../sites/topick-stream.json'
 
 export const SITES = { 'reckons-www': www, 'reckons-app': app, 'reckons-solutions': solutions, 'reckons-tech': tech, 'reckons-us': us, 'reckons-space': space, 'topick-stream': topick }
-const RAW = 'https://raw.githubusercontent.com/Data-Insight-Solutions/landers/main/sites/'
+const RAW = 'https://raw.githubusercontent.com/Data-Insight-Solutions/Reckons-Landers/main/sites/'
 const CSP = "default-src 'none'; style-src 'unsafe-inline'; font-src 'self'; img-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
 
 /** An edit counts only when the page can still be drawn from it. The address of a site is not changed by an edit. */

@@ -1,7 +1,7 @@
 # The same editor on every lander: https://<domain>/admin/. Sign in with GitHub, through the login worker of reckons.ai.
 backend:
   name: github
-  repo: Data-Insight-Solutions/landers
+  repo: Data-Insight-Solutions/Reckons-Landers
   branch: main
   base_url: https://admin.reckons.ai
 media_folder: public/media
