@@ -1,17 +1,18 @@
 {
   "name": "landers",
   "main": "src/worker.js",
-  "compatibility_date": "2026-12-01",
+  "compatibility_date": "2026-07-01",
   "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": true },
   "workers_dev": true,
   // A custom domain makes its own DNS record and certificate.
   "routes": [
-    { "pattern": "www.reckons.ai", "custom_domain": true },
     { "pattern": "reckons.app", "custom_domain": true },
     { "pattern": "reckons.solutions", "custom_domain": true },
-    { "pattern": "reckons.tech", "custom_domain": true },
     { "pattern": "reckons.us", "custom_domain": true },
     { "pattern": "reckons.space", "custom_domain": true },
     { "pattern": "topick.stream", "custom_domain": true }
+    // Not in this list, because their DNS record existed already:
+    // www.reckons.ai has the route "www.reckons.ai/*", added by hand on 2026-12-31.
+    // reckons.tech waits until its old record is deleted; then it goes in this list.
   ]
 }

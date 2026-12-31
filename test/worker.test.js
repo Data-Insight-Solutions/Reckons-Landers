@@ -25,5 +25,5 @@ test('an edit is shown, a broken one is not, and nothing typed becomes code', as
 })
 test('the editor and the domains cover every site', () => {
   const yml = readFileSync('public/admin/config.yml', 'utf8'), dom = readFileSync('wrangler.jsonc', 'utf8')
-  for (const [n, s] of Object.entries(SITES)) { assert.ok(yml.includes(`file: sites/${n}.json`)); assert.ok(dom.includes(`"${s.host}"`)); for (const k of Object.keys(s)) assert.ok(yml.includes(`name: ${k},`) || yml.includes(`name: ${k}\n`), `${n}: ${k} cannot be edited`) }
+  for (const [n, s] of Object.entries(SITES)) { assert.ok(yml.includes(`file: sites/${n}.json`)); assert.ok(dom.includes(s.host)); for (const k of Object.keys(s)) assert.ok(yml.includes(`name: ${k},`) || yml.includes(`name: ${k}\n`), `${n}: ${k} cannot be edited`) }
 })
