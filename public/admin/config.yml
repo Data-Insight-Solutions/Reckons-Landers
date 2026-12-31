@@ -1,0 +1,250 @@
+# The same editor on every lander: https://<domain>/admin/. Sign in with GitHub, through the login worker of reckons.ai.
+backend:
+  name: github
+  repo: Data-Insight-Solutions/landers
+  branch: main
+  base_url: https://admin.reckons.ai
+media_folder: public/media
+public_folder: /media
+collections:
+  - name: sites
+    label: Sites
+    files:
+      - name: reckons-tech
+        label: reckons.tech
+        file: sites/reckons-tech.json
+        fields:
+          - { name: host, label: Address, widget: hidden, default: reckons.tech }
+          - { name: does, label: What it does, widget: select, options: [{ label: Show a page, value: page }, { label: Send people to another site, value: forward }] }
+          - { name: to, label: Send people to, widget: string, required: false, hint: "A full address that starts with https://" }
+          - { name: keepPath, label: Keep the rest of the address, widget: boolean, required: false, default: false }
+          - { name: name, label: Name at the top, widget: string, required: false }
+          - { name: title, label: Title in the browser tab, widget: string, required: false }
+          - { name: headline, label: Headline, widget: string, required: false }
+          - { name: text, label: Text under it, widget: text, required: false }
+          - { name: picture, label: Picture, widget: select, required: false, options: [{ label: The points as a small space, value: space }, { label: Two sides of a question, value: sides }] }
+          - { name: center, label: Word in the middle of the picture, widget: string, required: false }
+          - { name: question, label: "Question, for two sides", widget: string, required: false }
+          - name: points
+            label: Points
+            widget: list
+            required: false
+            fields:
+              - { name: name, label: Name, widget: string, required: false }
+              - { name: text, label: Text, widget: text }
+              - { name: side, label: "Side, for two sides", widget: select, required: false, options: ["yes", "no"] }
+          - { name: rules, label: Short lines below, widget: list, required: false }
+          - name: buttons
+            label: Buttons
+            widget: list
+            required: false
+            fields:
+              - { name: label, label: Words, widget: string }
+              - { name: url, label: Address, widget: string, hint: "A full address that starts with https://" }
+          - { name: footer, label: Last line, widget: string, required: false }
+          - { name: color, label: Color, widget: color, required: false }
+          - { name: dark, label: Background, widget: color, required: false }
+      - name: reckons-us
+        label: reckons.us
+        file: sites/reckons-us.json
+        fields:
+          - { name: host, label: Address, widget: hidden, default: reckons.us }
+          - { name: does, label: What it does, widget: select, options: [{ label: Show a page, value: page }, { label: Send people to another site, value: forward }] }
+          - { name: to, label: Send people to, widget: string, required: false, hint: "A full address that starts with https://" }
+          - { name: keepPath, label: Keep the rest of the address, widget: boolean, required: false, default: false }
+          - { name: name, label: Name at the top, widget: string, required: false }
+          - { name: title, label: Title in the browser tab, widget: string, required: false }
+          - { name: headline, label: Headline, widget: string, required: false }
+          - { name: text, label: Text under it, widget: text, required: false }
+          - { name: picture, label: Picture, widget: select, required: false, options: [{ label: The points as a small space, value: space }, { label: Two sides of a question, value: sides }] }
+          - { name: center, label: Word in the middle of the picture, widget: string, required: false }
+          - { name: question, label: "Question, for two sides", widget: string, required: false }
+          - name: points
+            label: Points
+            widget: list
+            required: false
+            fields:
+              - { name: name, label: Name, widget: string, required: false }
+              - { name: text, label: Text, widget: text }
+              - { name: side, label: "Side, for two sides", widget: select, required: false, options: ["yes", "no"] }
+          - { name: rules, label: Short lines below, widget: list, required: false }
+          - name: buttons
+            label: Buttons
+            widget: list
+            required: false
+            fields:
+              - { name: label, label: Words, widget: string }
+              - { name: url, label: Address, widget: string, hint: "A full address that starts with https://" }
+          - { name: footer, label: Last line, widget: string, required: false }
+          - { name: color, label: Color, widget: color, required: false }
+          - { name: dark, label: Background, widget: color, required: false }
+      - name: reckons-space
+        label: reckons.space
+        file: sites/reckons-space.json
+        fields:
+          - { name: host, label: Address, widget: hidden, default: reckons.space }
+          - { name: does, label: What it does, widget: select, options: [{ label: Show a page, value: page }, { label: Send people to another site, value: forward }] }
+          - { name: to, label: Send people to, widget: string, required: false, hint: "A full address that starts with https://" }
+          - { name: keepPath, label: Keep the rest of the address, widget: boolean, required: false, default: false }
+          - { name: name, label: Name at the top, widget: string, required: false }
+          - { name: title, label: Title in the browser tab, widget: string, required: false }
+          - { name: headline, label: Headline, widget: string, required: false }
+          - { name: text, label: Text under it, widget: text, required: false }
+          - { name: picture, label: Picture, widget: select, required: false, options: [{ label: The points as a small space, value: space }, { label: Two sides of a question, value: sides }] }
+          - { name: center, label: Word in the middle of the picture, widget: string, required: false }
+          - { name: question, label: "Question, for two sides", widget: string, required: false }
+          - name: points
+            label: Points
+            widget: list
+            required: false
+            fields:
+              - { name: name, label: Name, widget: string, required: false }
+              - { name: text, label: Text, widget: text }
+              - { name: side, label: "Side, for two sides", widget: select, required: false, options: ["yes", "no"] }
+          - { name: rules, label: Short lines below, widget: list, required: false }
+          - name: buttons
+            label: Buttons
+            widget: list
+            required: false
+            fields:
+              - { name: label, label: Words, widget: string }
+              - { name: url, label: Address, widget: string, hint: "A full address that starts with https://" }
+          - { name: footer, label: Last line, widget: string, required: false }
+          - { name: color, label: Color, widget: color, required: false }
+          - { name: dark, label: Background, widget: color, required: false }
+      - name: topick-stream
+        label: topick.stream
+        file: sites/topick-stream.json
+        fields:
+          - { name: host, label: Address, widget: hidden, default: topick.stream }
+          - { name: does, label: What it does, widget: select, options: [{ label: Show a page, value: page }, { label: Send people to another site, value: forward }] }
+          - { name: to, label: Send people to, widget: string, required: false, hint: "A full address that starts with https://" }
+          - { name: keepPath, label: Keep the rest of the address, widget: boolean, required: false, default: false }
+          - { name: name, label: Name at the top, widget: string, required: false }
+          - { name: title, label: Title in the browser tab, widget: string, required: false }
+          - { name: headline, label: Headline, widget: string, required: false }
+          - { name: text, label: Text under it, widget: text, required: false }
+          - { name: picture, label: Picture, widget: select, required: false, options: [{ label: The points as a small space, value: space }, { label: Two sides of a question, value: sides }] }
+          - { name: center, label: Word in the middle of the picture, widget: string, required: false }
+          - { name: question, label: "Question, for two sides", widget: string, required: false }
+          - name: points
+            label: Points
+            widget: list
+            required: false
+            fields:
+              - { name: name, label: Name, widget: string, required: false }
+              - { name: text, label: Text, widget: text }
+              - { name: side, label: "Side, for two sides", widget: select, required: false, options: ["yes", "no"] }
+          - { name: rules, label: Short lines below, widget: list, required: false }
+          - name: buttons
+            label: Buttons
+            widget: list
+            required: false
+            fields:
+              - { name: label, label: Words, widget: string }
+              - { name: url, label: Address, widget: string, hint: "A full address that starts with https://" }
+          - { name: footer, label: Last line, widget: string, required: false }
+          - { name: color, label: Color, widget: color, required: false }
+          - { name: dark, label: Background, widget: color, required: false }
+      - name: reckons-app
+        label: reckons.app
+        file: sites/reckons-app.json
+        fields:
+          - { name: host, label: Address, widget: hidden, default: reckons.app }
+          - { name: does, label: What it does, widget: select, options: [{ label: Show a page, value: page }, { label: Send people to another site, value: forward }] }
+          - { name: to, label: Send people to, widget: string, required: false, hint: "A full address that starts with https://" }
+          - { name: keepPath, label: Keep the rest of the address, widget: boolean, required: false, default: false }
+          - { name: name, label: Name at the top, widget: string, required: false }
+          - { name: title, label: Title in the browser tab, widget: string, required: false }
+          - { name: headline, label: Headline, widget: string, required: false }
+          - { name: text, label: Text under it, widget: text, required: false }
+          - { name: picture, label: Picture, widget: select, required: false, options: [{ label: The points as a small space, value: space }, { label: Two sides of a question, value: sides }] }
+          - { name: center, label: Word in the middle of the picture, widget: string, required: false }
+          - { name: question, label: "Question, for two sides", widget: string, required: false }
+          - name: points
+            label: Points
+            widget: list
+            required: false
+            fields:
+              - { name: name, label: Name, widget: string, required: false }
+              - { name: text, label: Text, widget: text }
+              - { name: side, label: "Side, for two sides", widget: select, required: false, options: ["yes", "no"] }
+          - { name: rules, label: Short lines below, widget: list, required: false }
+          - name: buttons
+            label: Buttons
+            widget: list
+            required: false
+            fields:
+              - { name: label, label: Words, widget: string }
+              - { name: url, label: Address, widget: string, hint: "A full address that starts with https://" }
+          - { name: footer, label: Last line, widget: string, required: false }
+          - { name: color, label: Color, widget: color, required: false }
+          - { name: dark, label: Background, widget: color, required: false }
+      - name: reckons-solutions
+        label: reckons.solutions
+        file: sites/reckons-solutions.json
+        fields:
+          - { name: host, label: Address, widget: hidden, default: reckons.solutions }
+          - { name: does, label: What it does, widget: select, options: [{ label: Show a page, value: page }, { label: Send people to another site, value: forward }] }
+          - { name: to, label: Send people to, widget: string, required: false, hint: "A full address that starts with https://" }
+          - { name: keepPath, label: Keep the rest of the address, widget: boolean, required: false, default: false }
+          - { name: name, label: Name at the top, widget: string, required: false }
+          - { name: title, label: Title in the browser tab, widget: string, required: false }
+          - { name: headline, label: Headline, widget: string, required: false }
+          - { name: text, label: Text under it, widget: text, required: false }
+          - { name: picture, label: Picture, widget: select, required: false, options: [{ label: The points as a small space, value: space }, { label: Two sides of a question, value: sides }] }
+          - { name: center, label: Word in the middle of the picture, widget: string, required: false }
+          - { name: question, label: "Question, for two sides", widget: string, required: false }
+          - name: points
+            label: Points
+            widget: list
+            required: false
+            fields:
+              - { name: name, label: Name, widget: string, required: false }
+              - { name: text, label: Text, widget: text }
+              - { name: side, label: "Side, for two sides", widget: select, required: false, options: ["yes", "no"] }
+          - { name: rules, label: Short lines below, widget: list, required: false }
+          - name: buttons
+            label: Buttons
+            widget: list
+            required: false
+            fields:
+              - { name: label, label: Words, widget: string }
+              - { name: url, label: Address, widget: string, hint: "A full address that starts with https://" }
+          - { name: footer, label: Last line, widget: string, required: false }
+          - { name: color, label: Color, widget: color, required: false }
+          - { name: dark, label: Background, widget: color, required: false }
+      - name: reckons-www
+        label: www.reckons.ai
+        file: sites/reckons-www.json
+        fields:
+          - { name: host, label: Address, widget: hidden, default: www.reckons.ai }
+          - { name: does, label: What it does, widget: select, options: [{ label: Show a page, value: page }, { label: Send people to another site, value: forward }] }
+          - { name: to, label: Send people to, widget: string, required: false, hint: "A full address that starts with https://" }
+          - { name: keepPath, label: Keep the rest of the address, widget: boolean, required: false, default: false }
+          - { name: name, label: Name at the top, widget: string, required: false }
+          - { name: title, label: Title in the browser tab, widget: string, required: false }
+          - { name: headline, label: Headline, widget: string, required: false }
+          - { name: text, label: Text under it, widget: text, required: false }
+          - { name: picture, label: Picture, widget: select, required: false, options: [{ label: The points as a small space, value: space }, { label: Two sides of a question, value: sides }] }
+          - { name: center, label: Word in the middle of the picture, widget: string, required: false }
+          - { name: question, label: "Question, for two sides", widget: string, required: false }
+          - name: points
+            label: Points
+            widget: list
+            required: false
+            fields:
+              - { name: name, label: Name, widget: string, required: false }
+              - { name: text, label: Text, widget: text }
+              - { name: side, label: "Side, for two sides", widget: select, required: false, options: ["yes", "no"] }
+          - { name: rules, label: Short lines below, widget: list, required: false }
+          - name: buttons
+            label: Buttons
+            widget: list
+            required: false
+            fields:
+              - { name: label, label: Words, widget: string }
+              - { name: url, label: Address, widget: string, hint: "A full address that starts with https://" }
+          - { name: footer, label: Last line, widget: string, required: false }
+          - { name: color, label: Color, widget: color, required: false }
+          - { name: dark, label: Background, widget: color, required: false }

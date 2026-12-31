@@ -1,0 +1,35 @@
+/** Draws a page from its JSON file. Everything in the file was typed by a person in the editor, so all of it is escaped. */
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`)
+/** Only web addresses: no script, no data. */
+export const link = (v) => { try { const u = new URL(String(v)); return u.protocol === 'https:' ? u.href : null } catch { return null } }
+const color = (v, or) => (/^#[0-9a-f]{6}$/i.test(v ?? '') ? v : or)
+const list = (v) => (Array.isArray(v) ? v : [])
+/** Black or white, whichever can be read on this color. */
+const on = (hex) => { const [r, g, b] = [1, 3, 5].map((i) => { const c = parseInt(hex.slice(i, i + 2), 16) / 255; return c <= 0.04 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4 }); return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.18 ? '#0b0b0d' : '#ffffff' }
+
+/** The points of the page as a small space: each one is joined to the middle. The same words are in the list below, so it is hidden from screen readers. */
+function space(site) {
+  const p = list(site.points).slice(0, 7), n = p.length, spots = p.map((x, i) => { const a = (i / n) * Math.PI * 2 - Math.PI / 2 + 0.35, far = i % 2 ? 1 : 0.86; return { x: 260 + Math.cos(a) * 172 * far, y: 215 + Math.sin(a) * 158 * far, name: x.name, r: 13 + ((i * 5) % 9), i } })
+  return `<svg class="space" viewBox="0 0 520 440" aria-hidden="true">${spots.map((s) => `<path d="M260 215Q${(260 + s.x) / 2 + (s.i % 2 ? 22 : -22)} ${(215 + s.y) / 2} ${s.x} ${s.y}" style="--i:${s.i}"/>`).join('')}
+<circle class="mid" cx="260" cy="215" r="54"/><text class="midname" x="260" y="${220}">${esc(site.center)}</text>${spots.map((s) => `<g style="--i:${s.i}"><circle cx="${s.x}" cy="${s.y}" r="${s.r}"/><text x="${s.x}" y="${s.y + s.r + 21}">${esc(s.name)}</text></g>`).join('')}</svg>`
+}
+const point = (p) => (p.name ? `<li><b>${esc(p.name)}</b><span>${esc(p.text)}</span></li>` : `<li class="open"><span>${esc(p.text)}</span></li>`)
+const sides = (site) => `<section class="sides" aria-label="${esc(site.question)}"><h2>${esc(site.question)}</h2><div><h3>Yes</h3><ul>${list(site.points).filter((p) => p.side !== 'no').map(point).join('')}</ul></div><div><h3>No</h3><ul>${list(site.points).filter((p) => p.side === 'no').map(point).join('')}</ul></div></section>`
+
+export function page(site) {
+  const c = color(site.color, '#1a9b8e'), bg = color(site.dark, '#0a0f14'), two = site.picture === 'sides'
+  const buttons = list(site.buttons).filter((b) => b?.label && link(b.url)).map((b, i) => `<a class="${i ? 'second' : 'first'}" href="${esc(link(b.url))}">${esc(b.label)}</a>`).join('')
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(site.title)}</title><meta name="description" content="${esc(site.text)}"><meta property="og:title" content="${esc(site.headline)}"><meta property="og:description" content="${esc(site.text)}"><meta name="theme-color" content="${bg}"><link rel="canonical" href="https://${esc(site.host)}/"><link rel="icon" href="data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="${bg}"/><circle cx="16" cy="16" r="7" fill="${c}"/></svg>`)}"><style>
+@font-face{font-family:Bespoke;src:url(/fonts/BespokeStencil-Variable.woff2) format('woff2');font-weight:100 900;font-display:swap}@font-face{font-family:Supreme;src:url(/fonts/Supreme-Variable.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{--c:${c};--on:${on(c)};--bg:${bg};color-scheme:dark}*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:#eef2f5;font:1.125rem/1.6 Supreme,system-ui,sans-serif}
+header,main,footer{width:min(74rem,100% - 2.5rem);margin:0 auto}header{padding:1.6rem 0;font-weight:700}main{flex:1}h1{margin:0;font:700 clamp(2.5rem,6.4vw,4.9rem)/1.02 Bespoke,Georgia,serif;letter-spacing:-.015em;text-wrap:balance}h2,h3{line-height:1.2}
+.top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(1.5rem,5vw,4rem);align-items:center;padding:clamp(1.5rem,6vh,4.5rem) 0}.top p{max-width:34rem;margin:1.5rem 0 0;font-size:1.25rem;color:#c9d2da}.alone{grid-template-columns:minmax(0,50rem)}
+.go{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}.go a{display:inline-flex;align-items:center;min-height:3.25rem;padding:.6rem 1.5rem;border-radius:.6rem;font-weight:700;text-decoration:none;color:#eef2f5;box-shadow:inset 0 0 0 2px #ffffff40}.go .first{background:var(--c);color:var(--on);box-shadow:none}.go a:hover{filter:brightness(1.12)}a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.space{width:100%;height:auto;overflow:visible}.space path{fill:none;stroke:var(--c);stroke-width:2;opacity:.6}.space circle{fill:var(--c)}.space text{fill:#eef2f5;font:600 17px Supreme,system-ui,sans-serif;text-anchor:middle;paint-order:stroke;stroke:var(--bg);stroke-width:7px;stroke-linejoin:round}.space .midname{fill:var(--on);font-size:16px;stroke:none}
+.points{list-style:none;margin:0;padding:clamp(1.5rem,5vh,3rem) 0 4rem;border-top:1px solid #ffffff24;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:2rem 2.5rem}.points b,.sides b{display:block;font-size:1.25rem;color:#fff}.points span,.sides span{color:#c9d2da}
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:1rem clamp(1rem,3vw,2.5rem);padding:0 0 3rem}.sides h2{grid-column:1/-1;margin:0;font-size:1.5rem}.sides h3{margin:0 0 .8rem;font:700 2.2rem Bespoke,Georgia,serif;color:var(--c)}.sides div+div h3{color:#7cc4ff}.sides ul{list-style:none;margin:0;padding:0;display:grid;gap:.8rem}.sides li{padding:1rem 1.2rem;border-radius:.8rem;background:#ffffff12}.sides .open{background:none;border:2px dashed #ffffff59}
+.rules{margin:0 0 4rem;padding:0 0 0 1.2rem;color:#c9d2da}footer{padding:1.6rem 0;border-top:1px solid #ffffff24;color:#a9b4be;font-size:1rem}footer a{color:inherit}
+@media(max-width:52rem){.top{grid-template-columns:1fr}.space{max-width:30rem;margin:0 auto}}@media(max-width:34rem){.sides{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){.space path{stroke-dasharray:400;animation:draw 1.1s calc(var(--i)*.09s) ease-out backwards}.space g{transform-box:fill-box;transform-origin:center;animation:come .5s calc(.35s + var(--i)*.09s) cubic-bezier(.2,1.3,.5,1) backwards}@keyframes draw{from{stroke-dashoffset:400}}@keyframes come{from{transform:scale(0);opacity:0}}}
+</style></head><body><header>${esc(site.name)}</header><main><div class="top${two ? ' alone' : ''}"><div><h1>${esc(site.headline)}</h1><p>${esc(site.text)}</p>${buttons && `<div class="go">${buttons}</div>`}</div>${two ? '' : space(site)}</div>${two ? sides(site) : `<ul class="points">${list(site.points).map(point).join('')}</ul>`}${list(site.rules).length ? `<ul class="rules">${list(site.rules).map((r) => `<li>${esc(r)}</li>`).join('')}</ul>` : ''}</main><footer>${esc(site.footer)}</footer></body></html>`
+}

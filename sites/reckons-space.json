@@ -1,0 +1,33 @@
+{
+  "host": "reckons.space",
+  "does": "page",
+  "name": "Reckons.AI",
+  "title": "Spaces from other people",
+  "headline": "A library of spaces, not open yet",
+  "text": "A space is a subject somebody has worked out: its facts, where each came from, and what is still open. This will be the place to find spaces from other people, each one checked by a second person before it is listed.",
+  "center": "A space",
+  "picture": "space",
+  "color": "#8f7bea",
+  "dark": "#0e0b1a",
+  "points": [
+    {
+      "name": "Find",
+      "text": "You will look for a subject and open a copy of your own."
+    },
+    {
+      "name": "Check",
+      "text": "Each space will say who made it, who reviewed it, and where its facts came from."
+    },
+    {
+      "name": "Suggest",
+      "text": "Anybody will be able to offer a correction, and its maker decides."
+    }
+  ],
+  "buttons": [
+    {
+      "label": "Look at the examples that are ready",
+      "url": "https://reckons.ai/about"
+    }
+  ],
+  "footer": "Made by Data Insight Solutions LLC"
+}

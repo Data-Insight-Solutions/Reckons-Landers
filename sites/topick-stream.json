@@ -1,0 +1,41 @@
+{
+  "host": "topick.stream",
+  "does": "page",
+  "name": "topick.stream",
+  "title": "topick.stream",
+  "headline": "Both sides, made by everybody",
+  "text": "Coming later: one question at a time, with the points for each side. You vote on how strong a point is, not on the person who made it, and you can add a point to a side you do not hold.",
+  "picture": "sides",
+  "question": "An example: should a town plant fruit trees along its streets?",
+  "color": "#ff7a59",
+  "dark": "#141018",
+  "points": [
+    {
+      "name": "Anybody can pick the fruit",
+      "text": "Free food within reach of every door.",
+      "side": "yes"
+    },
+    {
+      "name": "Shade in summer",
+      "text": "Trees cool a street that is all stone.",
+      "side": "yes"
+    },
+    {
+      "name": "Fallen fruit is slippery",
+      "text": "Somebody has to sweep it up every autumn.",
+      "side": "no"
+    },
+    {
+      "name": "",
+      "text": "Is there a point missing here?",
+      "side": "no"
+    }
+  ],
+  "rules": [
+    "The page shows what people last took part in, the same for everybody.",
+    "No advertising, and nothing picked for you.",
+    "No hate. A point is looked at by a person when it is reported."
+  ],
+  "buttons": [],
+  "footer": "An idea by Data Insight Solutions LLC"
+}

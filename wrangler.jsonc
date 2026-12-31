@@ -1,0 +1,17 @@
+{
+  "name": "landers",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": true },
+  "workers_dev": true,
+  // A custom domain makes its own DNS record and certificate.
+  "routes": [
+    { "pattern": "www.reckons.ai", "custom_domain": true },
+    { "pattern": "reckons.app", "custom_domain": true },
+    { "pattern": "reckons.solutions", "custom_domain": true },
+    { "pattern": "reckons.tech", "custom_domain": true },
+    { "pattern": "reckons.us", "custom_domain": true },
+    { "pattern": "reckons.space", "custom_domain": true },
+    { "pattern": "topick.stream", "custom_domain": true }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "host": "reckons.solutions",
+  "does": "forward",
+  "to": "https://data-insight.solutions",
+  "keepPath": false
+}

@@ -1,0 +1,45 @@
+{
+  "host": "reckons.tech",
+  "does": "page",
+  "name": "Reckons.AI",
+  "title": "How Reckons.AI works",
+  "headline": "Every fact stands on its own, and you check each one",
+  "text": "Reckons.AI turns what you read, write and record into single facts. Each keeps the words it came from, and nothing is accepted until you say yes. It runs in your browser, and what you keep stays there.",
+  "center": "Your facts",
+  "picture": "space",
+  "color": "#1a9b8e",
+  "dark": "#0a0f14",
+  "points": [
+    {
+      "name": "Statements",
+      "text": "A fact is three parts: a thing, what is said about it, and the answer. That is an open standard called RDF, so other programs can read your files."
+    },
+    {
+      "name": "Origins",
+      "text": "Every fact leads back to the passage it was taken from, so you can check it and not just believe it."
+    },
+    {
+      "name": "Review",
+      "text": "What an AI suggests waits in a list. You accept, change or reject it, and what you decided is kept."
+    },
+    {
+      "name": "Your choice of AI",
+      "text": "Use a model on your own computer, a paid service with your own key, or no AI at all. A paid service sees only the text you send to it."
+    },
+    {
+      "name": "Open code",
+      "text": "The program is free and open under the MIT license. Read it, change it or run your own copy."
+    }
+  ],
+  "buttons": [
+    {
+      "label": "Read how it is built",
+      "url": "https://reckons.ai/docs/architecture/local-first-arch"
+    },
+    {
+      "label": "See the code",
+      "url": "https://github.com/Data-Insight-Solutions/Reckons.AI"
+    }
+  ],
+  "footer": "Made by Data Insight Solutions LLC"
+}

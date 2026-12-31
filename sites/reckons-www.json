@@ -1,0 +1,6 @@
+{
+  "host": "www.reckons.ai",
+  "does": "forward",
+  "to": "https://reckons.ai",
+  "keepPath": true
+}

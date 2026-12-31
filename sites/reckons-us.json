@@ -1,0 +1,41 @@
+{
+  "host": "reckons.us",
+  "does": "page",
+  "name": "Reckons.AI",
+  "title": "Reckons.AI for you",
+  "headline": "Work out what you think, and why",
+  "text": "Collect what matters to you: a health question, a family history, a trip, a hard decision. See how it fits together and what is still missing. It is free, it needs no account, and what you keep stays on your own device.",
+  "center": "You",
+  "picture": "space",
+  "color": "#e0a83a",
+  "dark": "#17110a",
+  "points": [
+    {
+      "name": "Learn",
+      "text": "Take a subject apart into facts you can check, one at a time."
+    },
+    {
+      "name": "Decide",
+      "text": "Put down where you are and where you want to be, and see what is missing in between."
+    },
+    {
+      "name": "Remember",
+      "text": "Keep notes that still say, years later, where each thing came from."
+    },
+    {
+      "name": "Pass it on",
+      "text": "Give somebody the whole space as one file, and they can open it and carry on."
+    }
+  ],
+  "buttons": [
+    {
+      "label": "Start, without an account",
+      "url": "https://reckons.ai"
+    },
+    {
+      "label": "Why it exists",
+      "url": "https://reckons.ai/docs/why-reckons-ai/why-reckons"
+    }
+  ],
+  "footer": "Made by Data Insight Solutions LLC"
+}
